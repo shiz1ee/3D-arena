@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://player/player.tscn" id="1_80nbo"]
 [ext_resource type="Texture2D" uid="uid://bb4nctt041oag" path="res://level/checkboard.png" id="1_e2o6t"]
-[ext_resource type="PackedScene" uid="uid://cwwoi4cxwwe04" path="res://assets/space_station/container.glb" id="3_7jktm"]
+[ext_resource type="PackedScene" uid="uid://c5fr2t16u6mtq" path="res://assets/space_station/container.glb" id="3_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cv0b3pisbrtyv" path="res://assets/space_station/container-wide.glb" id="4_ryrav"]
 [ext_resource type="PackedScene" uid="uid://1ww4xnfan3wh" path="res://assets/space_station/computer-wide.glb" id="5_eow3j"]
 [ext_resource type="PackedScene" uid="uid://usgnssfb4wmx" path="res://assets/space_station/table-display-planet.glb" id="6_hve3p"]
@@ -201,9 +201,9 @@ size = Vector3(10, 5, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="Cargo" type="CSGBox3D" parent="." unique_id=1609735107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548485, -5.158642, -1.194706)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548485, -17.158642, -1.194706)
 use_collision = true
-size = Vector3(10, 10, 10)
+size = Vector3(10, 34, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="Maintenance" type="CSGBox3D" parent="." unique_id=1864664686]
