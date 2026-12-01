@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ryqmlmbgdfcc"]
+
+[ext_resource type="Texture2D" uid="uid://cmsv0rx0r28l7" path="res://assets/space_station/Textures/colormap_voidrun.png" id="1_u4wtk"]
+
+[resource]
+albedo_texture = ExtResource("1_u4wtk")
+roughness = 0.8
+texture_filter = 0
