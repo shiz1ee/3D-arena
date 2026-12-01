@@ -18,6 +18,27 @@ albedo_texture = ExtResource("1_e2o6t")
 roughness = 0.8
 uv1_triplanar = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sc4i"]
+albedo_color = Color(1, 0.7019608, 0.2784314, 1)
+emission_enabled = true
+emission = Color(1, 0.7019608, 0.2784314, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_cw3hl"]
+size = Vector3(9.72, 0.035, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80cx4"]
+albedo_color = Color(0.22352941, 1, 0.53333336, 1)
+emission_enabled = true
+emission = Color(0.22352941, 1, 0.53333336, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chxeh"]
+albedo_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+emission_enabled = true
+emission = Color(0.15686275, 0.90588236, 0.9490196, 1)
+emission_energy_multiplier = 3.0
+
 [sub_resource type="Environment" id="Environment_80nbo"]
 background_mode = 1
 background_color = Color(0.0627451, 0.043137256, 0.14117648, 1)
@@ -33,288 +54,177 @@ fog_density = 0.025
 fog_height = -2.0
 fog_height_density = 0.2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chxeh"]
-albedo_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
-emission_enabled = true
-emission = Color(0.15686275, 0.90588236, 0.9490196, 1)
-emission_energy_multiplier = 3.0
-
-[sub_resource type="BoxMesh" id="BoxMesh_cw3hl"]
-size = Vector3(9.72, 0.035, 0.12)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sc4i"]
-albedo_color = Color(1, 0.7019608, 0.2784314, 1)
-emission_enabled = true
-emission = Color(1, 0.7019608, 0.2784314, 1)
-emission_energy_multiplier = 3.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80cx4"]
-albedo_color = Color(0.22352941, 1, 0.53333336, 1)
-emission_enabled = true
-emission = Color(0.22352941, 1, 0.53333336, 1)
-emission_energy_multiplier = 3.0
-
 [node name="Game" type="Node3D" unique_id=1894482551]
 
-[node name="Reactor" type="CSGBox3D" parent="." unique_id=1261092989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.451513, -1.8586416, -1.1947055)
-use_collision = true
-size = Vector3(10, 8.6, 10)
-material = SubResource("StandardMaterial3D_80nbo")
+[node name="MapGeometry" type="Node3D" parent="." unique_id=1399105973]
 
-[node name="Spawn" type="CSGBox3D" parent="." unique_id=2027703311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048486233, -15.158642, 0.0052945167)
-use_collision = true
-size = Vector3(10, 30, 10)
-material = SubResource("StandardMaterial3D_80nbo")
+[node name="Stations" type="Node3D" parent="MapGeometry" unique_id=1451730933]
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=730756474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.548487, -14.85863, -2.1947055)
-use_collision = true
-size = Vector3(1, 29.6, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D21" type="CSGBox3D" parent="." unique_id=1265254372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5484867, -14.85863, 1.8052945)
-use_collision = true
-size = Vector3(1, 29.6, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D16" type="CSGBox3D" parent="." unique_id=260884317]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.451513, -6.5586305, -1.1947055)
-use_collision = true
-size = Vector3(1, 15, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D19" type="CSGBox3D" parent="." unique_id=371881215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.051513, -14.55863, -1.1947055)
-use_collision = true
-size = Vector3(1, 30, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D17" type="CSGBox3D" parent="." unique_id=1878023266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.951513, -8.758631, -1.1947055)
-use_collision = true
-size = Vector3(1, 21, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D18" type="CSGBox3D" parent="." unique_id=618694766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.451513, -14.65863, 8.805294)
-use_collision = true
-size = Vector3(3, 26, 3)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D28" type="CSGBox3D" parent="." unique_id=1512108838]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0515132, -15.90863, 18.005295)
-use_collision = true
-size = Vector3(9, 25.5, 3)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D13" type="CSGBox3D" parent="." unique_id=1274905248]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4484867, -13.258631, -14.594706)
-use_collision = true
-size = Vector3(1, 30, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D20" type="CSGBox3D" parent="." unique_id=1558891155]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4515133, -12.258631, -18.394707)
-use_collision = true
-size = Vector3(2, 30, 3)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D14" type="CSGBox3D" parent="." unique_id=620890791]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5484867, -14.65863, -8.194706)
-use_collision = true
-size = Vector3(1, 30, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D15" type="CSGBox3D" parent="." unique_id=721835302]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5484867, -14.258631, -11.194706)
-use_collision = true
-size = Vector3(1, 30, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=1795182333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.548487, -13.958631, -3.1947055)
-use_collision = true
-size = Vector3(1, 27.4, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D22" type="CSGBox3D" parent="." unique_id=6917802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.548487, -13.958631, 1.8052945)
-use_collision = true
-size = Vector3(1, 27.4, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=396498152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.548487, -11.05863, -2.1947055)
-use_collision = true
-size = Vector3(1, 23.2, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D23" type="CSGBox3D" parent="." unique_id=463442705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.948486, -11.55863, -1.1947055)
-use_collision = true
-size = Vector3(1, 23.2, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=1349252257]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5484867, -16.65863, 8.805294)
-use_collision = true
-size = Vector3(1, 30, 5)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=450070904]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.451513, -16.65863, 9.805294)
-use_collision = true
-size = Vector3(4, 28, 3)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D24" type="CSGBox3D" parent="." unique_id=478819707]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.451513, -15.65863, 5.805294)
-use_collision = true
-size = Vector3(1, 28, 1)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D25" type="CSGBox3D" parent="." unique_id=1356814973]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.451513, -14.65863, 7.805294)
-use_collision = true
-size = Vector3(1, 28, 1)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D26" type="CSGBox3D" parent="." unique_id=1927377921]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.751513, -13.65863, 6.905294)
-use_collision = true
-size = Vector3(1, 28, 1)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="CSGBox3D27" type="CSGBox3D" parent="." unique_id=2098793261]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.551514, -12.50863, 5.305294)
-use_collision = true
-size = Vector3(2, 27.7, 1)
-material = SubResource("StandardMaterial3D_80nbo")
-
-[node name="Research" type="CSGBox3D" parent="." unique_id=1722641752]
+[node name="Research" type="CSGBox3D" parent="MapGeometry/Stations" unique_id=399546572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4515133, 1.4413581, -26.094706)
 use_collision = true
 size = Vector3(10, 5, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="Cargo" type="CSGBox3D" parent="." unique_id=1609735107]
+[node name="Cargo" type="CSGBox3D" parent="MapGeometry/Stations" unique_id=85507538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548485, -17.158642, -1.194706)
 use_collision = true
 size = Vector3(10, 34, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="Maintenance" type="CSGBox3D" parent="." unique_id=1864664686]
+[node name="Maintenance" type="CSGBox3D" parent="MapGeometry/Stations" unique_id=1294494906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048487, -8.658642, 16.805294)
 use_collision = true
 size = Vector3(23, 11, 8)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="Exit" type="CSGBox3D" parent="." unique_id=403402476]
+[node name="Exit" type="CSGBox3D" parent="MapGeometry/Stations" unique_id=306024524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7515135, -8.158642, 19.855293)
 use_collision = true
 size = Vector3(10, 10, 13.7)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="Player" parent="." unique_id=1565603305 instance=ExtResource("1_80nbo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+[node name="Reactor" type="CSGBox3D" parent="MapGeometry/Stations" unique_id=1771609885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.451513, -1.8586416, -1.1947055)
+use_collision = true
+size = Vector3(10, 8.6, 10)
+material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1009550096]
-transform = Transform3D(0.8660254, -0.3535534, -0.35355335, 0.5, 0.61237246, 0.61237234, 0, -0.7071067, 0.7071068, -18, 20, 15)
-light_color = Color(0.76862746, 0.83137256, 1, 1)
-light_energy = 0.8
-shadow_enabled = true
+[node name="Spawn" type="CSGBox3D" parent="MapGeometry/Stations" unique_id=681792115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048486233, -15.158642, 0.0052945167)
+use_collision = true
+size = Vector3(10, 30, 10)
+material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=369901672]
-environment = SubResource("Environment_80nbo")
+[node name="Parkour" type="Node3D" parent="MapGeometry" unique_id=934791183]
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=813287921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.548487, -14.85863, -2.1947055)
+use_collision = true
+size = Vector3(1, 29.6, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=961295712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5484867, -14.85863, 1.8052945)
+use_collision = true
+size = Vector3(1, 29.6, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=2069323107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.451513, -6.5586305, -1.1947055)
+use_collision = true
+size = Vector3(1, 15, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1514748829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.051513, -14.55863, -1.1947055)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=555931151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.951513, -8.758631, -1.1947055)
+use_collision = true
+size = Vector3(1, 21, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=174551216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.451513, -14.65863, 8.805294)
+use_collision = true
+size = Vector3(3, 26, 3)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=643747253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0515132, -15.90863, 18.005295)
+use_collision = true
+size = Vector3(9, 25.5, 3)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=228249026]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4484867, -13.258631, -14.594706)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=505718627]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4515133, -12.258631, -18.394707)
+use_collision = true
+size = Vector3(2, 30, 3)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=983274475]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5484867, -14.65863, -8.194706)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=297075713]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5484867, -14.258631, -11.194706)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1300941576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.548487, -13.958631, -3.1947055)
+use_collision = true
+size = Vector3(1, 27.4, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1484346052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.548487, -13.958631, 1.8052945)
+use_collision = true
+size = Vector3(1, 27.4, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=947865922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.548487, -11.05863, -2.1947055)
+use_collision = true
+size = Vector3(1, 23.2, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1726800999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.948486, -11.55863, -1.1947055)
+use_collision = true
+size = Vector3(1, 23.2, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=2068566657]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5484867, -16.65863, 8.805294)
+use_collision = true
+size = Vector3(1, 30, 5)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=612215009]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.451513, -16.65863, 9.805294)
+use_collision = true
+size = Vector3(4, 28, 3)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=675750613]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.451513, -15.65863, 5.805294)
+use_collision = true
+size = Vector3(1, 28, 1)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1866718559]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.451513, -14.65863, 7.805294)
+use_collision = true
+size = Vector3(1, 28, 1)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=474623961]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.751513, -13.65863, 6.905294)
+use_collision = true
+size = Vector3(1, 28, 1)
+material = SubResource("StandardMaterial3D_80nbo")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1392964225]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.551514, -12.50863, 5.305294)
+use_collision = true
+size = Vector3(2, 27.7, 1)
+material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="Decorations" type="Node3D" parent="." unique_id=1302938682]
-
-[node name="container2" parent="Decorations" unique_id=1444958697 instance=ExtResource("3_7jktm")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3, -0.159, -3)
-
-[node name="container-wide2" parent="Decorations" unique_id=1352247103 instance=ExtResource("4_ryrav")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -1.5, -0.159, -3)
-
-[node name="computer-wide2" parent="Decorations" unique_id=431686773 instance=ExtResource("5_eow3j")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, -0.159, -3)
-
-[node name="NeonFront" type="MeshInstance3D" parent="Decorations" unique_id=680466635]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.141, -4.795)
-material_override = SubResource("StandardMaterial3D_chxeh")
-mesh = SubResource("BoxMesh_cw3hl")
-
-[node name="NeonBack" type="MeshInstance3D" parent="Decorations" unique_id=2062150563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.141, 4.805)
-material_override = SubResource("StandardMaterial3D_chxeh")
-mesh = SubResource("BoxMesh_cw3hl")
-
-[node name="NeonRight" type="MeshInstance3D" parent="Decorations" unique_id=287750287]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.752, -0.141, 0.005)
-material_override = SubResource("StandardMaterial3D_chxeh")
-mesh = SubResource("BoxMesh_cw3hl")
-
-[node name="NeonLeft" type="MeshInstance3D" parent="Decorations" unique_id=18989840]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.848, -0.141, 0.005)
-material_override = SubResource("StandardMaterial3D_chxeh")
-mesh = SubResource("BoxMesh_cw3hl")
-
-[node name="SpawnLight" type="OmniLight3D" parent="Decorations" unique_id=85279371]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3)
-light_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
-light_energy = 1.5
-omni_range = 7.0
-omni_attenuation = 1.5
-
-[node name="Label3D" type="Label3D" parent="Decorations" unique_id=1793290437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -3.4)
-billboard = 1
-modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 00 // CONTROL"
-font_size = 64
-outline_size = 0
-
-[node name="Label3D2" type="Label3D" parent="Decorations" unique_id=1231825123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 5, -29)
-billboard = 1
-modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 01 // RESEARCH"
-font_size = 64
-outline_size = 0
-
-[node name="Label3D4" type="Label3D" parent="Decorations" unique_id=141076393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 4.441, 0)
-billboard = 1
-modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 03 // REACTOR"
-font_size = 64
-outline_size = 0
-
-[node name="Label3D5" type="Label3D" parent="Decorations" unique_id=2101387279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -2.059, 19.1)
-billboard = 1
-modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 04 // MAINTENANCE"
-font_size = 64
-outline_size = 0
-
-[node name="Label3D6" type="Label3D" parent="Decorations" unique_id=1100779440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -2.059, 19.1)
-billboard = 1
-modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 05 // EXIT"
-font_size = 64
-outline_size = 0
-
-[node name="Label3D3" type="Label3D" parent="Decorations" unique_id=1409699078]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 1.5, -0.90000004)
-billboard = 1
-modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 02 // CARGO"
-font_size = 64
-outline_size = 0
 
 [node name="ResearchStation" type="Node3D" parent="Decorations" unique_id=1211162812]
 
@@ -356,6 +266,14 @@ light_color = Color(1, 0.7019608, 0.2784314, 1)
 light_energy = 1.2
 omni_range = 7.0
 omni_attenuation = 1.5
+
+[node name="Label3D2" type="Label3D" parent="Decorations/ResearchStation" unique_id=1167787296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 5, -29)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 01 // RESEARCH"
+font_size = 64
+outline_size = 0
 
 [node name="CargoStation" type="Node3D" parent="Decorations" unique_id=302458100]
 
@@ -401,6 +319,14 @@ light_energy = 1.2
 omni_range = 7.0
 omni_attenuation = 1.5
 
+[node name="Label3D3" type="Label3D" parent="Decorations/CargoStation" unique_id=298299600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 1.5, -0.90000004)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 02 // CARGO"
+font_size = 64
+outline_size = 0
+
 [node name="ReactorStation" type="Node3D" parent="Decorations" unique_id=544758387]
 
 [node name="structure" parent="Decorations/ReactorStation" unique_id=1053211319 instance=ExtResource("9_lc2xo")]
@@ -441,6 +367,14 @@ mesh = SubResource("BoxMesh_cw3hl")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.252, 2.49, -1.19)
 material_override = SubResource("StandardMaterial3D_7sc4i")
 mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="Label3D4" type="Label3D" parent="Decorations/ReactorStation" unique_id=1581236346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 4.441, 0)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 03 // REACTOR"
+font_size = 64
+outline_size = 0
 
 [node name="MaintenanceStation" type="Node3D" parent="Decorations" unique_id=1030540338]
 
@@ -486,6 +420,14 @@ light_energy = 1.2
 omni_range = 7.0
 omni_attenuation = 1.5
 
+[node name="Label3D5" type="Label3D" parent="Decorations/MaintenanceStation" unique_id=2004783127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -2.059, 19.1)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 04 // MAINTENANCE"
+font_size = 64
+outline_size = 0
+
 [node name="ExitStation" type="Node3D" parent="Decorations" unique_id=2050632875]
 
 [node name="wall-pillar2" parent="Decorations/ExitStation" unique_id=89330667 instance=ExtResource("7_mfdv2")]
@@ -521,7 +463,72 @@ light_energy = 1.2
 omni_range = 7.0
 omni_attenuation = 1.5
 
+[node name="Label3D6" type="Label3D" parent="Decorations/ExitStation" unique_id=1904893274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -2.059, 19.1)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 05 // EXIT"
+font_size = 64
+outline_size = 0
+
 [node name="ParkourLights" type="Node3D" parent="Decorations" unique_id=1087505261]
+
+[node name="ControlStation" type="Node3D" parent="Decorations" unique_id=781304737]
+
+[node name="container2" parent="Decorations/ControlStation" unique_id=838507020 instance=ExtResource("3_7jktm")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3, -0.159, -3)
+
+[node name="container-wide2" parent="Decorations/ControlStation" unique_id=961856417 instance=ExtResource("4_ryrav")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -1.5, -0.159, -3)
+
+[node name="computer-wide2" parent="Decorations/ControlStation" unique_id=1693417329 instance=ExtResource("5_eow3j")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, -0.159, -3)
+
+[node name="NeonFront" type="MeshInstance3D" parent="Decorations/ControlStation" unique_id=799911191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.141, -4.795)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="NeonBack" type="MeshInstance3D" parent="Decorations/ControlStation" unique_id=1786630663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.141, 4.805)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="NeonRight" type="MeshInstance3D" parent="Decorations/ControlStation" unique_id=1919475481]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.752, -0.141, 0.005)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="NeonLeft" type="MeshInstance3D" parent="Decorations/ControlStation" unique_id=1620117872]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.848, -0.141, 0.005)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="SpawnLight" type="OmniLight3D" parent="Decorations/ControlStation" unique_id=1081621703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3)
+light_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+light_energy = 1.5
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="Label3D" type="Label3D" parent="Decorations/ControlStation" unique_id=1750187447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -3.4)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 00 // CONTROL"
+font_size = 64
+outline_size = 0
+
+[node name="Environment" type="Node3D" parent="." unique_id=757013704]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=673016572]
+transform = Transform3D(0.8660254, -0.3535534, -0.35355335, 0.5, 0.61237246, 0.61237234, 0, -0.7071067, 0.7071068, -18, 20, 15)
+light_color = Color(0.76862746, 0.83137256, 1, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=343307945]
+environment = SubResource("Environment_80nbo")
 
 [node name="Crystals" type="Node3D" parent="." unique_id=2088197952]
 
@@ -539,3 +546,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.452, 3.45, -3.9950001)
 
 [node name="MaintenanceCrystal5" parent="Crystals" unique_id=1474717105 instance=ExtResource("11_mfdv2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048, -2.15, 16.805)
+
+[node name="Player" parent="." unique_id=1565603305 instance=ExtResource("1_80nbo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)

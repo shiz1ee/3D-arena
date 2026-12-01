@@ -1,8 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://ryqmlmbgdfcc"]
 
 [ext_resource type="Texture2D" uid="uid://cmsv0rx0r28l7" path="res://assets/space_station/Textures/colormap_voidrun.png" id="1_u4wtk"]
+[ext_resource type="Texture2D" uid="uid://bgcako488w2cm" path="res://assets/space_station/Textures/computer_emission_mask.png" id="2_te73f"]
 
 [resource]
 albedo_texture = ExtResource("1_u4wtk")
 roughness = 0.8
+emission_enabled = true
+emission = Color(0.15686275, 0.90588236, 0.9490196, 1)
+emission_energy_multiplier = 2.0
+emission_operator = 1
+emission_texture = ExtResource("2_te73f")
 texture_filter = 0
