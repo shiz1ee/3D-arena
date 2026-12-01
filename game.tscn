@@ -288,7 +288,7 @@ outline_size = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 4.441, 0)
 billboard = 1
 modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
-text = "SECTOR 01 // RESEARCH"
+text = "SECTOR 013 // REACTOR"
 font_size = 64
 outline_size = 0
 
@@ -422,6 +422,26 @@ light_energy = 1.2
 omni_range = 7.0
 omni_attenuation = 1.5
 
+[node name="OrangeFront" type="MeshInstance3D" parent="Decorations/ReactorStation" unique_id=41094430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.452, 2.49, -5.995)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeBack" type="MeshInstance3D" parent="Decorations/ReactorStation" unique_id=1760824480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.452, 2.49, 3.605)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeLeft" type="MeshInstance3D" parent="Decorations/ReactorStation" unique_id=617285365]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.652, 2.49, -1.195)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeRight" type="MeshInstance3D" parent="Decorations/ReactorStation" unique_id=1478535377]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.252, 2.49, -1.19)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
 [node name="MaintenanceStation" type="Node3D" parent="Decorations" unique_id=1030540338]
 
 [node name="container-wide2" parent="Decorations/MaintenanceStation" unique_id=489497340 instance=ExtResource("4_ryrav")]
@@ -506,5 +526,19 @@ omni_attenuation = 1.5
 
 [node name="ParkourLights" type="Node3D" parent="Decorations" unique_id=1087505261]
 
-[node name="EnergyCrystal" parent="." unique_id=1019963785 instance=ExtResource("11_mfdv2")]
+[node name="Crystals" type="Node3D" parent="." unique_id=2088197952]
+
+[node name="ControlCrystal" parent="Crystals" unique_id=1019963785 instance=ExtResource("11_mfdv2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 3)
+
+[node name="ResearchCrystal2" parent="Crystals" unique_id=1749043741 instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, 4.95, -26.095)
+
+[node name="CargoCrystal3" parent="Crystals" unique_id=1533559386 instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548, 0.85, -1.195)
+
+[node name="ReactorCrystal4" parent="Crystals" unique_id=287812426 instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.452, 3.45, -3.9950001)
+
+[node name="MaintenanceCrystal5" parent="Crystals" unique_id=1474717105 instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048, -2.15, 16.805)
