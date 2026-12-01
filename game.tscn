@@ -2,35 +2,67 @@
 
 [ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://player/player.tscn" id="1_80nbo"]
 [ext_resource type="Texture2D" uid="uid://bb4nctt041oag" path="res://level/checkboard.png" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://cwwoi4cxwwe04" path="res://assets/space_station/container.glb" id="3_7jktm"]
+[ext_resource type="PackedScene" uid="uid://cv0b3pisbrtyv" path="res://assets/space_station/container-wide.glb" id="4_ryrav"]
+[ext_resource type="PackedScene" uid="uid://1ww4xnfan3wh" path="res://assets/space_station/computer-wide.glb" id="5_eow3j"]
+[ext_resource type="PackedScene" uid="uid://usgnssfb4wmx" path="res://assets/space_station/table-display-planet.glb" id="6_hve3p"]
+[ext_resource type="PackedScene" uid="uid://ccsftneiqsgys" path="res://assets/space_station/wall-pillar.glb" id="7_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://b6g8fyxf74817" path="res://assets/space_station/rail.glb" id="8_iotsf"]
+[ext_resource type="PackedScene" uid="uid://58k2m61f7ot0" path="res://assets/space_station/structure.glb" id="9_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://dujfvsyl3ctex" path="res://assets/space_station/structure-panel.glb" id="10_215e1"]
+[ext_resource type="PackedScene" uid="uid://bg3oocabi76ub" path="res://objects/energy_crystal.tscn" id="11_mfdv2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80nbo"]
-albedo_color = Color(0.10594321, 0.07521012, 0.07520739, 1)
+albedo_color = Color(0.16078432, 0.13725491, 0.23137255, 1)
 albedo_texture = ExtResource("1_e2o6t")
+roughness = 0.8
 uv1_triplanar = true
 
 [sub_resource type="Environment" id="Environment_80nbo"]
 background_mode = 1
-background_color = Color(0.6045267, 0.20795241, 0.14697814, 1)
+background_color = Color(0.0627451, 0.043137256, 0.14117648, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.44937313, 0.22237423, 0.26106745, 1)
+ambient_light_color = Color(0.0627451, 0.043137256, 0.14117648, 1)
+ambient_light_energy = 0.6
 tonemap_mode = 2
-tonemap_exposure = 0.4
+tonemap_exposure = 0.8
+glow_enabled = true
 fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.7652679, 0.11431321, 0.20752898, 1)
-fog_density = 1.0
-fog_height = -0.9
-fog_height_density = 0.3955
+fog_light_color = Color(0.1882353, 0.1254902, 0.32156864, 1)
+fog_density = 0.025
+fog_height = -2.0
+fog_height_density = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chxeh"]
+albedo_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+emission_enabled = true
+emission = Color(0.15686275, 0.90588236, 0.9490196, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_cw3hl"]
+size = Vector3(9.72, 0.035, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sc4i"]
+albedo_color = Color(1, 0.7019608, 0.2784314, 1)
+emission_enabled = true
+emission = Color(1, 0.7019608, 0.2784314, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80cx4"]
+albedo_color = Color(0.22352941, 1, 0.53333336, 1)
+emission_enabled = true
+emission = Color(0.22352941, 1, 0.53333336, 1)
+emission_energy_multiplier = 3.0
 
 [node name="Game" type="Node3D" unique_id=1894482551]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1261092989]
+[node name="Reactor" type="CSGBox3D" parent="." unique_id=1261092989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.451513, -1.8586416, -1.1947055)
 use_collision = true
 size = Vector3(10, 8.6, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2027703311]
+[node name="Spawn" type="CSGBox3D" parent="." unique_id=2027703311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048486233, -15.158642, 0.0052945167)
 use_collision = true
 size = Vector3(10, 30, 10)
@@ -162,25 +194,25 @@ use_collision = true
 size = Vector3(2, 27.7, 1)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1722641752]
+[node name="Research" type="CSGBox3D" parent="." unique_id=1722641752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4515133, 1.4413581, -26.094706)
 use_collision = true
 size = Vector3(10, 5, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1609735107]
+[node name="Cargo" type="CSGBox3D" parent="." unique_id=1609735107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548485, -5.158642, -1.194706)
 use_collision = true
 size = Vector3(10, 10, 10)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1864664686]
+[node name="Maintenance" type="CSGBox3D" parent="." unique_id=1864664686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048487, -8.658642, 16.805294)
 use_collision = true
 size = Vector3(23, 11, 8)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=403402476]
+[node name="Exit" type="CSGBox3D" parent="." unique_id=403402476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7515135, -8.158642, 19.855293)
 use_collision = true
 size = Vector3(10, 10, 13.7)
@@ -191,6 +223,288 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1009550096]
 transform = Transform3D(0.8660254, -0.3535534, -0.35355335, 0.5, 0.61237246, 0.61237234, 0, -0.7071067, 0.7071068, -18, 20, 15)
+light_color = Color(0.76862746, 0.83137256, 1, 1)
+light_energy = 0.8
+shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=369901672]
 environment = SubResource("Environment_80nbo")
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1302938682]
+
+[node name="container2" parent="Decorations" unique_id=1444958697 instance=ExtResource("3_7jktm")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3, -0.159, -3)
+
+[node name="container-wide2" parent="Decorations" unique_id=1352247103 instance=ExtResource("4_ryrav")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -1.5, -0.159, -3)
+
+[node name="computer-wide2" parent="Decorations" unique_id=431686773 instance=ExtResource("5_eow3j")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, -0.159, -3)
+
+[node name="NeonFront" type="MeshInstance3D" parent="Decorations" unique_id=680466635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.141, -4.795)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="NeonBack" type="MeshInstance3D" parent="Decorations" unique_id=2062150563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, -0.141, 4.805)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="NeonRight" type="MeshInstance3D" parent="Decorations" unique_id=287750287]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.752, -0.141, 0.005)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="NeonLeft" type="MeshInstance3D" parent="Decorations" unique_id=18989840]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.848, -0.141, 0.005)
+material_override = SubResource("StandardMaterial3D_chxeh")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="SpawnLight" type="OmniLight3D" parent="Decorations" unique_id=85279371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3)
+light_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+light_energy = 1.5
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="Label3D" type="Label3D" parent="Decorations" unique_id=1793290437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -3.4)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 00 // CONTROL"
+font_size = 64
+outline_size = 0
+
+[node name="Label3D2" type="Label3D" parent="Decorations" unique_id=1231825123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 5, -29)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 01 // RESEARCH"
+font_size = 64
+outline_size = 0
+
+[node name="Label3D4" type="Label3D" parent="Decorations" unique_id=141076393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 4.441, 0)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 01 // RESEARCH"
+font_size = 64
+outline_size = 0
+
+[node name="Label3D5" type="Label3D" parent="Decorations" unique_id=2101387279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -2.059, 19.1)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 04 // MAINTENANCE"
+font_size = 64
+outline_size = 0
+
+[node name="Label3D6" type="Label3D" parent="Decorations" unique_id=1100779440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -2.059, 19.1)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 05 // EXIT"
+font_size = 64
+outline_size = 0
+
+[node name="Label3D3" type="Label3D" parent="Decorations" unique_id=1409699078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 1.5, -0.90000004)
+billboard = 1
+modulate = Color(0.15686275, 0.90588236, 0.9490196, 1)
+text = "SECTOR 02 // CARGO"
+font_size = 64
+outline_size = 0
+
+[node name="ResearchStation" type="Node3D" parent="Decorations" unique_id=1211162812]
+
+[node name="computer-wide2" parent="Decorations/ResearchStation" unique_id=1392951799 instance=ExtResource("5_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, -2.5, 3.941, -29)
+
+[node name="table-display-planet2" parent="Decorations/ResearchStation" unique_id=1671791061 instance=ExtResource("6_hve3p")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 4, 3.941, -29)
+
+[node name="wall-pillar2" parent="Decorations/ResearchStation" unique_id=2014939764 instance=ExtResource("7_mfdv2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3.5, 3.941, -30.3)
+
+[node name="wall-pillar3" parent="Decorations/ResearchStation" unique_id=1711784695 instance=ExtResource("7_mfdv2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4, 3.941, -30.2)
+
+[node name="OrangeFront" type="MeshInstance3D" parent="Decorations/ResearchStation" unique_id=482600515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, 3.959, -30.895)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeBack" type="MeshInstance3D" parent="Decorations/ResearchStation" unique_id=621043898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, 3.959, -21.295)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeLeft" type="MeshInstance3D" parent="Decorations/ResearchStation" unique_id=575157477]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.348, 3.959, -26.095)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeRight" type="MeshInstance3D" parent="Decorations/ResearchStation" unique_id=444900100]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.252, 3.959, -26.095)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="ResearchLight" type="OmniLight3D" parent="Decorations/ResearchStation" unique_id=1040249346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, 6, -26.095)
+light_color = Color(1, 0.7019608, 0.2784314, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="CargoStation" type="Node3D" parent="Decorations" unique_id=302458100]
+
+[node name="container2" parent="Decorations/CargoStation" unique_id=1261477075 instance=ExtResource("3_7jktm")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -34, -0.159, -4)
+
+[node name="container-wide2" parent="Decorations/CargoStation" unique_id=778743937 instance=ExtResource("4_ryrav")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -32.5, -0.159, -4)
+
+[node name="container3" parent="Decorations/CargoStation" unique_id=1454882458 instance=ExtResource("3_7jktm")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -34, -0.159, -2)
+
+[node name="container-wide3" parent="Decorations/CargoStation" unique_id=703525945 instance=ExtResource("4_ryrav")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -32.5, -0.159, -2)
+
+[node name="rail2" parent="Decorations/CargoStation" unique_id=1453076582 instance=ExtResource("8_iotsf")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -33.1, -0.159, -5.5)
+
+[node name="OrangeFront" type="MeshInstance3D" parent="Decorations/CargoStation" unique_id=1101101040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548, -0.141, -5.995)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeBack" type="MeshInstance3D" parent="Decorations/CargoStation" unique_id=251550143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548, -0.141, 3.605)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeLeft" type="MeshInstance3D" parent="Decorations/CargoStation" unique_id=1226728708]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -36.348, -0.141, -1.195)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeRight" type="MeshInstance3D" parent="Decorations/CargoStation" unique_id=1219107133]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.748, -0.141, -1.19)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="CargoLight" type="OmniLight3D" parent="Decorations/CargoStation" unique_id=257099657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.548, 2, -1.195)
+light_color = Color(1, 0.7019608, 0.2784314, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="ReactorStation" type="Node3D" parent="Decorations" unique_id=544758387]
+
+[node name="structure" parent="Decorations/ReactorStation" unique_id=1053211319 instance=ExtResource("9_lc2xo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 16.5, 2.441, -4)
+
+[node name="structure2" parent="Decorations/ReactorStation" unique_id=234854733 instance=ExtResource("9_lc2xo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 22.5, 2.441, -4)
+
+[node name="wall-pillar2" parent="Decorations/ReactorStation" unique_id=1531515482 instance=ExtResource("7_mfdv2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16.5, 2.441, 3)
+
+[node name="wall-pillar3" parent="Decorations/ReactorStation" unique_id=1901176840 instance=ExtResource("7_mfdv2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 22.5, 2.441, 3)
+
+[node name="ReactorLight" type="OmniLight3D" parent="Decorations/ReactorStation" unique_id=252220288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.452, 4.5, -1.195)
+light_color = Color(1, 0.7019608, 0.2784314, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="MaintenanceStation" type="Node3D" parent="Decorations" unique_id=1030540338]
+
+[node name="container-wide2" parent="Decorations/MaintenanceStation" unique_id=489497340 instance=ExtResource("4_ryrav")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -18, -3.159, 19)
+
+[node name="container-wide3" parent="Decorations/MaintenanceStation" unique_id=1199525288 instance=ExtResource("4_ryrav")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -5, -3.159, 19)
+
+[node name="container2" parent="Decorations/MaintenanceStation" unique_id=898247416 instance=ExtResource("3_7jktm")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -16, -3.159, 19)
+
+[node name="structure" parent="Decorations/MaintenanceStation" unique_id=625670782 instance=ExtResource("9_lc2xo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1, -3.159, 19)
+
+[node name="structure-panel2" parent="Decorations/MaintenanceStation" unique_id=892101681 instance=ExtResource("10_215e1")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -10, -3.159, 19)
+
+[node name="structure-panel3" parent="Decorations/MaintenanceStation" unique_id=324719239 instance=ExtResource("10_215e1")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -10, -3.159, 19)
+
+[node name="OrangeFront" type="MeshInstance3D" parent="Decorations/MaintenanceStation" unique_id=1001283197]
+transform = Transform3D(2.337, 0, 0, 0, 2.337, 0, 0, 0, 2.337, -10.048, -3.141, 13.005)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeBack" type="MeshInstance3D" parent="Decorations/MaintenanceStation" unique_id=1060581381]
+transform = Transform3D(2.337, 0, 0, 0, 2.337, 0, 0, 0, 2.337, -10.048, -3.141, 20.605)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeLeft" type="MeshInstance3D" parent="Decorations/MaintenanceStation" unique_id=193694910]
+transform = Transform3D(-3.365777e-08, 0, 0.77, 0, 0.77, 0, -0.77, 0, -3.365777e-08, -21.348, -3.141, 16.805)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeRight" type="MeshInstance3D" parent="Decorations/MaintenanceStation" unique_id=265169452]
+transform = Transform3D(-3.365777e-08, 0, 0.77, 0, 0.77, 0, -0.77, 0, -3.365777e-08, 1.252, -3.141, 16.805)
+material_override = SubResource("StandardMaterial3D_7sc4i")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="MaintenanceLight" type="OmniLight3D" parent="Decorations/MaintenanceStation" unique_id=718234506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048, -1, 16.805)
+light_color = Color(1, 0.7019608, 0.2784314, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="ExitStation" type="Node3D" parent="Decorations" unique_id=2050632875]
+
+[node name="wall-pillar2" parent="Decorations/ExitStation" unique_id=89330667 instance=ExtResource("7_mfdv2")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 7.5, -3.159, 23)
+
+[node name="wall-pillar3" parent="Decorations/ExitStation" unique_id=365596992 instance=ExtResource("7_mfdv2")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 12, -3.159, 23)
+
+[node name="OrangeFront" type="MeshInstance3D" parent="Decorations/ExitStation" unique_id=1055553478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.752, -3.141, 13.205)
+material_override = SubResource("StandardMaterial3D_80cx4")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeBack" type="MeshInstance3D" parent="Decorations/ExitStation" unique_id=492419089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.752, -3.141, 26.505)
+material_override = SubResource("StandardMaterial3D_80cx4")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeLeft" type="MeshInstance3D" parent="Decorations/ExitStation" unique_id=1508850746]
+transform = Transform3D(-5.927264e-08, 0, 1.356, 0, 1.356, 0, -1.356, 0, -5.927264e-08, 4.952, -3.141, 19.855)
+material_override = SubResource("StandardMaterial3D_80cx4")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="OrangeRight" type="MeshInstance3D" parent="Decorations/ExitStation" unique_id=1581084918]
+transform = Transform3D(-5.927264e-08, 0, 1.356, 0, 1.356, 0, -1.356, 0, -5.927264e-08, 14.552, -3.141, 19.855)
+material_override = SubResource("StandardMaterial3D_80cx4")
+mesh = SubResource("BoxMesh_cw3hl")
+
+[node name="ExitLight" type="OmniLight3D" parent="Decorations/ExitStation" unique_id=450843737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.752, -1, 19.855)
+light_color = Color(0.22352941, 1, 0.53333336, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="ParkourLights" type="Node3D" parent="Decorations" unique_id=1087505261]
+
+[node name="EnergyCrystal" parent="." unique_id=1019963785 instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 3)
