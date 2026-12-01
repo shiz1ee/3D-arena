@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://47eqt2cwlr3n"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c8i0fr7v72f2f"]
 
-[ext_resource type="Texture2D" uid="uid://8kwev204ck5b" path="res://assets/space_station/Textures/colormap.png" id="1_4yhl7"]
+[ext_resource type="Texture2D" uid="uid://cmsv0rx0r28l7" path="res://assets/space_station/Textures/colormap_voidrun.png" id="1_4yhl7"]
 
 [resource]
 albedo_texture = ExtResource("1_4yhl7")

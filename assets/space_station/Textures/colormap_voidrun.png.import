@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8kwev204ck5b"
-path.s3tc="res://.godot/imported/colormap.png-81c91c9c2d510275461094c26347c36a.s3tc.ctex"
+uid="uid://cmsv0rx0r28l7"
+path.s3tc="res://.godot/imported/colormap_voidrun.png-0861cf720eb848b3ec89c727b05ab9b2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/space_station/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-81c91c9c2d510275461094c26347c36a.s3tc.ctex"]
+source_file="res://assets/space_station/Textures/colormap_voidrun.png"
+dest_files=["res://.godot/imported/colormap_voidrun.png-0861cf720eb848b3ec89c727b05ab9b2.s3tc.ctex"]
 
 [params]
 
