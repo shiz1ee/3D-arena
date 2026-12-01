@@ -46,6 +46,18 @@ _subresources={
 "use_external/fallback_path": "res://assets/space_station/materials/station_colormap.tres",
 "use_external/path": "uid://c8i0fr7v72f2f"
 }
+},
+"nodes": {
+"PATH:table-display-planet": {
+"generate/physics": true
+},
+"PATH:table-display-planet/planet": {
+"generate/physics": true,
+"physics/shape_type": 1
+},
+"PATH:table-display-planet/planet-ring": {
+"generate/physics": true
+}
 }
 }
 gltf/naming_version=2

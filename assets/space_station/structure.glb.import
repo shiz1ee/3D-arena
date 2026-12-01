@@ -46,6 +46,47 @@ _subresources={
 "use_external/fallback_path": "res://assets/space_station/materials/station_colormap.tres",
 "use_external/path": "uid://c8i0fr7v72f2f"
 }
+},
+"nodes": {
+"PATH:Group": {
+"generate/physics": true
+},
+"PATH:Group10": {
+"generate/physics": true
+},
+"PATH:Group11": {
+"generate/physics": true
+},
+"PATH:Group12": {
+"generate/physics": true
+},
+"PATH:Group13": {
+"generate/physics": true
+},
+"PATH:Group2": {
+"generate/physics": true
+},
+"PATH:Group3": {
+"generate/physics": true
+},
+"PATH:Group4": {
+"generate/physics": true
+},
+"PATH:Group5": {
+"generate/physics": true
+},
+"PATH:Group6": {
+"generate/physics": true
+},
+"PATH:Group7": {
+"generate/physics": true
+},
+"PATH:Group8": {
+"generate/physics": true
+},
+"PATH:Group9": {
+"generate/physics": true
+}
 }
 }
 gltf/naming_version=2
