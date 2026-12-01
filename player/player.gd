@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+const DEATH_HEIGHT = -10.0
 
 func _ready():
 	add_to_group("player")
@@ -19,6 +20,11 @@ func _unhandled_input(event):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _physics_process(delta: float):
+	if global_position.y < DEATH_HEIGHT:
+		GameState.reset_run()
+		get_tree().call_deferred("reload_current_scene")
+		return
+	
 	var input_direction_2D = Input.get_vector(
 		 "move_left", "move_right","move_forward","move_back"
 	)
