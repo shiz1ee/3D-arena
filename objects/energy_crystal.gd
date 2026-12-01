@@ -20,5 +20,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
-		print("energy")
+		GameState.collect_crystal()
 		queue_free()
