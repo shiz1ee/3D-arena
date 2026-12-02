@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://wwsyrgx4s635"]
 
-[ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://player/player.tscn" id="1_ehpwa"]
+[ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://characters/player/player.tscn" id="1_ehpwa"]
 
 [node name="ParkourTest" type="Node3D" unique_id=251405631]
 
