@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://58k2m61f7ot0" path="res://assets/space_station/structure.glb" id="9_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://dujfvsyl3ctex" path="res://assets/space_station/structure-panel.glb" id="10_215e1"]
 [ext_resource type="PackedScene" uid="uid://bg3oocabi76ub" path="res://objects/energy_crystal.tscn" id="11_mfdv2"]
+[ext_resource type="Script" uid="uid://dm01382hb0bsw" path="res://fps_label.gd" id="12_iotsf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80nbo"]
 albedo_color = Color(0.16078432, 0.13725491, 0.23137255, 1)
@@ -129,9 +130,9 @@ size = Vector3(1, 21, 5)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=174551216]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.451513, -14.65863, 8.805294)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.851513, -14.65863, 8.655294)
 use_collision = true
-size = Vector3(3, 26, 3)
+size = Vector3(2.6, 26, 2.6)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D28" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=643747253]
@@ -195,33 +196,33 @@ size = Vector3(1, 30, 5)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=612215009]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.451513, -16.65863, 9.805294)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.451513, -16.05863, 9.805294)
 use_collision = true
 size = Vector3(4, 28, 3)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=675750613]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.451513, -15.65863, 5.805294)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.051514, -15.55863, 12.005294)
 use_collision = true
 size = Vector3(1, 28, 1)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1866718559]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.451513, -14.65863, 7.805294)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.151514, -14.65863, 10.505294)
 use_collision = true
 size = Vector3(1, 28, 1)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D26" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=474623961]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.751513, -13.65863, 6.905294)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.051514, -13.65863, 8.605294)
 use_collision = true
 size = Vector3(1, 28, 1)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D27" type="CSGBox3D" parent="MapGeometry/Parkour" unique_id=1392964225]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.551514, -12.50863, 5.305294)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28.151514, -12.60863, 7.005294)
 use_collision = true
-size = Vector3(2, 27.7, 1)
+size = Vector3(2, 27.5, 2)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="Decorations" type="Node3D" parent="." unique_id=1302938682]
@@ -549,3 +550,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048, -2.15, 16.805)
 
 [node name="Player" parent="." unique_id=1565603305 instance=ExtResource("1_80nbo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+
+[node name="DebugHUD" type="CanvasLayer" parent="." unique_id=1208205322]
+
+[node name="FPSLabel" type="Label" parent="DebugHUD" unique_id=729854899]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 75.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "FPS: 60"
+script = ExtResource("12_iotsf")

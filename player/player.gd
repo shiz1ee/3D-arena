@@ -2,8 +2,13 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const SPRINT_SPEED = 8.0
+const JUMP_VELOCITY = 8.0
+const GRAVITY = 30.0
 const DEATH_HEIGHT = -10.0
+const NORMAL_FOV = 75.0
+const SPRINT_FOV = 85.0
+const FOV_SPEED = 8.0
 
 func _ready():
 	add_to_group("player")
@@ -33,12 +38,28 @@ func _physics_process(delta: float):
 	)
 	var direction = transform.basis * input_direction_3D
 	
-	velocity.x = direction.x * SPEED
-	velocity.z = direction.z * SPEED
+	var current_speed  = SPEED
 	
-	velocity.y -= 30.0 * delta
+	if Input.is_action_pressed("sprint"):
+		current_speed = SPRINT_SPEED
+	velocity.x = direction.x * current_speed
+	velocity.z = direction.z * current_speed
+	
+	var target_fov = NORMAL_FOV
+	
+	if Input.is_action_pressed("sprint") and direction.length() > 0:
+		target_fov = SPRINT_FOV
+	%Camera3D.fov = lerpf(
+		%Camera3D.fov,
+		target_fov,
+		1.0 - exp(-FOV_SPEED * delta)
+	)
+	
+	
+	velocity.y -= GRAVITY * delta
+	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = 8.0
+		velocity.y = JUMP_VELOCITY
 		
 	move_and_slide()
 
