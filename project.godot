@@ -10,8 +10,10 @@ config_version=5
 
 [application]
 
-config/name="3d-arena"
+config/name="VOID//RUN"
 run/main_scene="uid://dbb7bok6i3ocr"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="VOID-RUN"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
