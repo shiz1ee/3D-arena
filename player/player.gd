@@ -9,6 +9,13 @@ const DEATH_HEIGHT = -10.0
 const NORMAL_FOV = 75.0
 const SPRINT_FOV = 85.0
 const FOV_SPEED = 8.0
+const COYOTE_TIME = 0.12
+const JUMP_BUFFER_TIME = 0.15
+const ACCELERATION = 35.0
+const DECELERATION = 45.0
+
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
 
 func _ready():
 	add_to_group("player")
@@ -42,8 +49,19 @@ func _physics_process(delta: float):
 	
 	if Input.is_action_pressed("sprint"):
 		current_speed = SPRINT_SPEED
-	velocity.x = direction.x * current_speed
-	velocity.z = direction.z * current_speed
+	
+	var target_velocity = direction * current_speed
+	var movement_rate = ACCELERATION
+	
+	if direction.is_zero_approx():
+		movement_rate = DECELERATION
+	
+	velocity.x = move_toward(
+		velocity.x, target_velocity.x, movement_rate * delta
+	)
+	velocity.z = move_toward(
+		velocity.z, target_velocity.z, movement_rate * delta
+	)
 	
 	var target_fov = NORMAL_FOV
 	
@@ -58,9 +76,24 @@ func _physics_process(delta: float):
 	
 	velocity.y -= GRAVITY * delta
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	# Coyote time
+	if is_on_floor():
+		coyote_timer = COYOTE_TIME
+	else: 
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+	
+	#jump buffer
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = JUMP_BUFFER_TIME
+	else: 
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+	
+	# Execute jump
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 		velocity.y = JUMP_VELOCITY
-		
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
+	
 	move_and_slide()
 
 	if Input.is_action_just_pressed("shoot"):
