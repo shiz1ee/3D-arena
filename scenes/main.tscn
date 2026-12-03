@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cke8koyani0lv"]
+
+[ext_resource type="Script" uid="uid://be36qt14867o4" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dwovy22txrdgp" path="res://scenes/game.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node" unique_id=993033892]
+script = ExtResource("1_0wfyh")
+
+[node name="MenuContainer" type="Node" parent="." unique_id=294248151]
+
+[node name="TransitionUI" type="CanvasLayer" parent="." unique_id=918629905]
+layer = 100
+
+[node name="FadeRect" type="ColorRect" parent="TransitionUI" unique_id=199065553]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Game" parent="." unique_id=86550075 instance=ExtResource("1_o5qli")]

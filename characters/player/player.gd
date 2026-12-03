@@ -105,3 +105,15 @@ func shoot_bullet():
 	%Marker3D.add_child(new_bullet)
 	
 	new_bullet.global_transform = %Marker3D.global_transform
+
+func spawn_at(spawn_transform: Transform3D) -> void:
+	global_transform = spawn_transform
+	velocity = Vector3.ZERO
+	
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+	
+	%Camera3D.rotation_degrees.x = 0.0
+	%Camera3D.fov = NORMAL_FOV
+	
+	reset_physics_interpolation()

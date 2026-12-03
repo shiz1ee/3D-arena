@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b4ew16cbeq3fr"]
+
+[ext_resource type="Script" uid="uid://dm01382hb0bsw" path="res://ui/debug/fps_label.gd" id="1_kodiw"]
+
+[node name="DebugHUD" type="CanvasLayer" unique_id=314972933]
+
+[node name="FPSLabel" type="Label" parent="." unique_id=1363831910]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 75.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "FPS: 60"
+script = ExtResource("1_kodiw")

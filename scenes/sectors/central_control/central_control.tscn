@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://58k2m61f7ot0" path="res://assets/space_station/structure.glb" id="8_j27ik"]
 [ext_resource type="PackedScene" uid="uid://dujfvsyl3ctex" path="res://assets/space_station/structure-panel.glb" id="9_bjb1r"]
 [ext_resource type="PackedScene" uid="uid://bg3oocabi76ub" path="res://objects/pickups/energy_crystal/energy_crystal.tscn" id="10_twhdm"]
-[ext_resource type="PackedScene" uid="uid://bsmy4lstu8bv2" path="res://characters/player/player.tscn" id="11_cqxs0"]
-[ext_resource type="Script" uid="uid://dm01382hb0bsw" path="res://ui/debug/fps_label.gd" id="12_6qmvq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80nbo"]
 albedo_color = Color(0.16078432, 0.13725491, 0.23137255, 1)
@@ -548,18 +546,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.452, 3.45, -3.9950001)
 [node name="MaintenanceCrystal5" parent="Crystals" unique_id=1474717105 instance=ExtResource("10_twhdm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.048, -2.15, 16.805)
 
-[node name="Player" parent="." unique_id=1565603305 instance=ExtResource("11_cqxs0")]
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1266888571]
+
+[node name="DefaultSpawn" type="Marker3D" parent="SpawnPoints" unique_id=846194640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
-
-[node name="DebugHUD" type="CanvasLayer" parent="." unique_id=1208205322]
-
-[node name="FPSLabel" type="Label" parent="DebugHUD" unique_id=729854899]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 75.0
-offset_bottom = 43.0
-theme_override_colors/font_color = Color(0.15686275, 0.90588236, 0.9490196, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
-text = "FPS: 60"
-script = ExtResource("12_6qmvq")
